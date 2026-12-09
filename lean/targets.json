@@ -24,6 +24,30 @@
           "value": "该分解对所有参数统一给出循环群因子和作用。结合原文定理 5.7，可据此描述论文策略中 Alice 的可观测量生成的群。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 the coordinate factor and product are empty, so L₂ = C₄ and t₁ = s². The cyclic generator still acts via s ↦ e₁ = s³. There is no conclusion below two.",
+        "correspondence": {
+          "conclusion": "For each admissible n there is a multiplicative equivalence from Gₙ to Lₙ semidirect Cₙ with action chshGD_alpha n.",
+          "correspondence": "The bounded relators, direct product coordinates and generator images are preserved. Nonempty places existence of the equivalence under the universal natural-number quantifier.",
+          "definitions": "The paper’s §5 presentation defines Gₙ. The frozen manuscript and Target agree on the cyclic factors, their standard generators, dependent coordinate, endpoint elements and cyclic action.",
+          "hypotheses": "The parameter ranges over natural numbers with 2 ≤ n. The presentation imposes its five fixed relators and the bounded family with the exact negative exponent.",
+          "reviewer": "site-review-rBBcFRLGbpnmW8z5KxkgehPnTCDKOfB_coKCfMFJ4dM",
+          "scope": "The reviewed statement is the frozen product characterization. The paper’s observable-group isomorphism supplies the interpretation of Gₙ. Strategy rigidity, optimality and the other paper questions are separate claims.",
+          "source_statement": "arXiv:1911.01593v5, §1.4 item 2, p. 7 asks for a direct and semidirect product characterization. The frozen manuscript chooses the explicit uniform answer furnished by the pinned TrureTuring result."
+        },
+        "dependencies": "The target uses Mathlib presentations, finite cyclic groups, finite products and the semidirect product. The proof reference is the pinned TrureTuring result and its matching action construction.",
+        "domains": "The domain is natural n ≥ 2. Relator indices are naturals through the floor of n/2. Independent coordinates are Fin (n − 2) in Lean and use labels 1 through n − 2 in prose.",
+        "evidence": {
+          "audit_sha256": "cc6016f32ec52933d25ea4376250985512d7f446f815b25a812424acad1368ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8eed07547fa95db5526880ee1ca59b7ebb19cd8883218e0a1ad9f550f801d5f3"
+        },
+        "nonvacuity": "The range contains n = 2 and arbitrarily large parameters. For each one the result must give a multiplicative equivalence between two fixed groups, with no additional mathematical hypothesis.",
+        "preparer": "site-publication-3cae664da241e501f006c8b204d1adf07ffd91f7",
+        "reviewer": "site-review-rBBcFRLGbpnmW8z5KxkgehPnTCDKOfB_coKCfMFJ4dM",
+        "source_sha256": "f664dad263e2734a5c49ad6adaff1be460d968ec118e846f8273ae652f7fe98e",
+        "target_digest": "a0514904819131ce7092f9d12fb44f77fa60914ea0a4956998ea05745b01a276"
+      },
       "source": {
         "authors": [
           "David Cui",
@@ -37,7 +61,7 @@
         "revision": "3cae664da241e501f006c8b204d1adf07ffd91f7",
         "sha256": "f664dad263e2734a5c49ad6adaff1be460d968ec118e846f8273ae652f7fe98e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0514904819131ce7092f9d12fb44f77fa60914ea0a4956998ea05745b01a276"
     }
   }

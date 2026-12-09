@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least admitted value is n = 2. At n = 0 and n = 1 the antecedent is false and the proposition imposes no isomorphism.",
+      "clause": "natural-domain",
+      "conclusion": "For each admissible n the target supplies a multiplicative equivalence, with its precise group types in the following line.",
+      "definitions": "The symbol n is a size parameter for the presented group family and all cyclic factors at once.",
+      "dependencies": "The paper sets the family over integers n ≥ 2 on page 2. The frozen proposition uses the same parameter range.",
+      "hypotheses": "The size hypothesis is exactly 2 ≤ n. No parity, strategy optimality, or representation hypothesis is introduced.",
+      "nonvacuity": "There are admissible parameter values, starting with n = 2, and the same requirement applies to arbitrarily large n.",
+      "quantifiers": "The binder is universal over natural numbers, with the implication 2 ≤ n inside the quantifier.",
+      "scope_and_credit": "Cui, Mehta, Mousavi and Nezhadi ask for a product characterization in §1.4 item 2. The frozen text states the specific uniform answer to verify.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural division n / 2 is floor division. At n = 2 the indexed family contains exactly i = 1 and the five fixed relators remain.",
+      "clause": "paper-presentation",
+      "conclusion": "The group on the left of the target is the entire presented group Gₙ. The same J and P-generators enter the indexed family.",
+      "definitions": "FreeGroup.of 0, 1 and 2 name P₀, P₁ and J. PresentedGroup is the quotient forcing each relator to be the identity.",
+      "dependencies": "PresentedGroup and FreeGroup interpret the presentation. The exponent −i in P₁ uses a cast to ℤ before negation.",
+      "hypotheses": "There are five fixed relators, P₀ⁿ, P₁ⁿ, Jⁿ and the two displayed commutators. The extra family is exactly Jⁱ(P₀ⁱP₁⁻ⁱ)².",
+      "nonvacuity": "The relator range is populated at every admitted n, and the presentation is specified without any choices of operators or models.",
+      "quantifiers": "For each admitted n the indexed relators range over all natural i from 1 through n / 2, with both endpoints included.",
+      "scope_and_credit": "The relator list is on page 24 in §5. Theorem 5.7 on page 26 identifies Gₙ with the observable group Hₙ for the paper’s chosen strategy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the second factor is the group of functions on Fin 0 and is trivial. The first cyclic factor is C₄.",
+      "clause": "cyclic-factors-and-generators",
+      "conclusion": "The factor Lₙ uses s = (ofAdd 1, 1) and t at a single coordinate with value ofAdd 1 there, as defined at Target lines 53–54.",
+      "definitions": "Multiplicative (ZMod (2 * n)) denotes C₂ₙ. The function group on Fin (n − 2) is the pointwise product of copies of C₂.",
+      "dependencies": "The direct product and pointwise multiplication use Mathlib. A coordinate labelled i in prose corresponds to Lean Fin index i − 1.",
+      "hypotheses": "The natural size bound makes 2n positive and n − 2 the intended number of coordinates. There is no parity restriction.",
+      "nonvacuity": "The positive modulus 2n makes the first standard generator nonidentity. Each existing coordinate has its displayed basis generator.",
+      "quantifiers": "For every n ≥ 2 there are n − 2 independent order-two coordinates. Each such coordinate has its own generator.",
+      "scope_and_credit": "The cyclic factors and specific basis are the formal answer recorded by TrureTuring. The paper’s authors supplied the characterization question and small examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At indices zero and n, chshGD_u equals the identity, yielding e₀ = eₙ = s. At n = 2 the last-index branch gives t₁ = s².",
+      "clause": "dependent-coordinate-and-endpoints",
+      "conclusion": "The dependent element is exactly tₙ₋₁ = sⁿ times the product of the independent tᵢ. Multiplication by s gives eᵢ, including endpoints equal to s.",
+      "definitions": "The function chshGD_u uses zero-based Fin i − 1 for independent coordinates and uses sⁿ times chshGD_ts at index n − 1.",
+      "dependencies": "The function chshGD_ts is the finite product over Fin (n − 2). The lemmas chshGD_u_zero, chshGD_u_end and chshGD_u_last express the branches.",
+      "hypotheses": "For n ≥ 2 the independent indices, dependent last index, and endpoint indices are disjoint as required by the conditional definition.",
+      "nonvacuity": "Every admissible n supplies the dependent last element and both endpoint values even when the independent coordinate list is empty.",
+      "quantifiers": "The product runs over every independent coordinate 1 through n − 2. The symbols eᵢ = stᵢ use i from 1 to n − 1.",
+      "scope_and_credit": "The endpoint and dependent-coordinate formulas are part of the fixed TrureTuring action data giving a concrete answer to the paper’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the tᵢ rule has empty range. The s rule still sends s to e₁ = s³ in C₄, giving inversion.",
+      "clause": "specified-action",
+      "conclusion": "The generator sends s to e₁ and tᵢ to eᵢ₊₁e₁⁻¹. Lean uses i.val + 2 because the input coordinate index is zero-based.",
+      "definitions": "The homomorphism chshGD_alpha maps into MulAut of Lₙ. Its generator maps to chshGD_stepAut, whose forward function is chshGD_step.",
+      "dependencies": "The maps chshGD_liftL and chshGD_cyclicHom implement the two generator extensions. The step and automorphism period results support the latter.",
+      "hypotheses": "The coordinate rule ranges from 1 through n − 2. The bound 2 ≤ n selects the action branch built from the period proof.",
+      "nonvacuity": "The period theorem supplies the relation needed to descend from the cyclic generator, and stepAut supplies an inverse. The target fixes this action.",
+      "quantifiers": "For each admissible n the specified action has cyclic source Cₙ, and its generator image is prescribed on all independent tᵢ.",
+      "scope_and_credit": "The specified action agrees with the fixed upstream definitions. It is the explicit structure used to answer the authors’ broader product question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin (2 − 2) is empty and Finset.prod on that domain is one. The displayed t₁ belongs to the first factor in this boundary case.",
+      "clause": "empty-coordinate-boundary",
+      "conclusion": "The empty direct factor is trivial and the empty product of its coordinate generators is the identity. The target still asks for the full isomorphism.",
+      "definitions": "The formula t₁ = s² is the specialization of chshGD_u at the last index. chshGD_ts is an empty Finset product at n = 2.",
+      "dependencies": "The pointwise function group on the empty type and the finite-product identity implement the two empty constructions in the frozen prose.",
+      "hypotheses": "The same hypothesis 2 ≤ n includes equality. Neither the definition of Lₙ nor the target asks for a positive independent coordinate count.",
+      "nonvacuity": "The open question has an actual frozen obligation at n = 2, with a cyclic factor of order four and an acting cyclic factor of order two.",
+      "quantifiers": "The specialization is at n = 2, with no independent coordinate indices. The dependent index n − 1 still equals one.",
+      "scope_and_credit": "The boundary case belongs to the same n ≥ 2 family from the paper and uses the same action convention as the upstream result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the semidirect product still uses its specified action, with the trivial direct factor implicit in L₂. Larger n use the same definitions.",
+      "clause": "multiplicative-isomorphism",
+      "conclusion": "The target asks for a MulEquiv from the presented group to that specific semidirect product. The upstream result provides an equivalence in the same direction.",
+      "definitions": "The right side is Mathlib SemidirectProduct with normal factor chshGD_L n, outer factor Multiplicative (ZMod n), and action chshGD_alpha n.",
+      "dependencies": "The frozen proposition depends on the group presentation and the full action construction. The pinned result supplies forward and inverse maps.",
+      "hypotheses": "The right side uses the group presentation, factors and fixed action already defined in Target. The only parameter restriction is 2 ≤ n.",
+      "nonvacuity": "A multiplicative bijection is required for every admissible parameter. An order calculation alone would leave this obligation unmet.",
+      "quantifiers": "The existential force of Nonempty is inside the universal quantifier over natural n satisfying 2 ≤ n.",
+      "scope_and_credit": "The paper frames the product question in §1.4 item 2. Theorem 5.7 concerns Hₙ ≅ Gₙ. TrureTuring’s pinned result establishes this product equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8eed07547fa95db5526880ee1ca59b7ebb19cd8883218e0a1ad9f550f801d5f3",
+  "repository": "lean4human/L4H-20261209-181722-F09F-CuiMehtaMousaviNezhadiCHSHGroupDecomposition",
+  "reviewer_operation": "site-review-rBBcFRLGbpnmW8z5KxkgehPnTCDKOfB_coKCfMFJ4dM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen mathematical statement consists of the universal size bound, the paper’s presentation with both types of relator, the cyclic factors and their generators, the dependent coordinate and endpoint conventions, the specified cyclic action, the empty-coordinate case and the existence of the multiplicative equivalence. Each is anchored to the frozen README and Target.lean. Section 1.4 item 2 gives the authors’ product-characterization question, §5 fixes the presentation, and Theorem 5.7 identifies the observable group. The fixed action and the uniform answer are credited to the pinned TrureTuring result.",
+  "source_digest": "f664dad263e2734a5c49ad6adaff1be460d968ec118e846f8273ae652f7fe98e",
+  "target_id": "proposition"
+}
